@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NatMiranda</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de Tailwind para mantener el estilo oscuro -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            950: '#020617',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Estilos personalizados para barras de desplazamiento y detalles finos */
+        body {
+            background-color: #020617; /* Slate 950 */
+            color: #cbd5e1; /* Slate 300 */
+        }
+        .glass-nav {
+            background-color: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+        }
+        .skill-bar-fill {
+            transition: width 1.5s ease-out;
+        }
+    </style>
+</head>
+<body class="selection:bg-indigo-500/30">
+
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo con efecto scale -->
+            <span class="text-xl font-bold bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent transition-transform duration-300 hover:scale-110 cursor-default inline-block">
+                Laureano Miranda
+            </span>
+            
+            <!-- Menú Desktop con efecto scale -->
+            <div class="hidden md:flex gap-8 text-sm font-medium">
+                <a href="#inicio" class="hover:text-indigo-400 transition-all duration-300 hover:scale-110 inline-block">Inicio</a>
+                <a href="#proyectos" class="hover:text-indigo-400 transition-all duration-300 hover:scale-110 inline-block">Proyectos</a>
+                <a href="#habilidades" class="hover:text-indigo-400 transition-all duration-300 hover:scale-110 inline-block">Stack</a>
+                <a href="#educacion" class="hover:text-indigo-400 transition-all duration-300 hover:scale-110 inline-block">Formación</a>
+            </div>
+
+            <!-- Botón Contactar con efecto scale más sutil -->
+            <a href="mailto:nmlaureano17@gmail.com" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-full transition-all duration-300 hover:scale-105 shadow-lg shadow-indigo-500/20 flex items-center gap-2">
+                <span>Contactar</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative pt-20 pb-20 md:pt-32 md:pb-32 px-6 overflow-hidden">
+        <div class="container mx-auto max-w-4xl text-center relative z-10">
+            <div class="inline-block p-2 px-4 mb-6 rounded-full bg-slate-800/50 border border-slate-700 text-indigo-400 text-sm font-medium animate-fade-in-up">
+                🚀 Backend Developer en formación
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-slate-100 mb-6 tracking-tight leading-tight animate-fade-in-up" style="animation-delay: 0.1s;">
+                Lógica sólida, <br />
+                <span class="bg-gradient-to-r from-indigo-400 via-cyan-400 to-teal-400 bg-clip-text text-transparent">
+                    datos seguros.
+                </span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style="animation-delay: 0.2s;">
+                Me especializo en lo que no se ve pero hace que todo funcione. 
+                Apasionado por <strong>PHP, Python y Bases de Datos</strong>. 
+                Creo APIs eficientes y arquitecturas escalables.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in-up" style="animation-delay: 0.3s;">
+                <a href="#proyectos" class="px-8 py-3 bg-white text-slate-900 font-bold rounded-full hover:bg-indigo-50 transition-colors flex items-center gap-2">
+                    Ver Código <i data-lucide="code-2" class="w-5 h-5"></i>
+                </a>
+                <div class="flex gap-4">
+                    <a href="https://github.com/NatMiranda" target="_blank" class="p-3 bg-slate-800 hover:bg-slate-700 rounded-full text-white transition-colors border border-slate-700">
+                        <i data-lucide="github" class="w-6 h-6"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/laureanonatanaelmiranda/" target="_blank" class="p-3 bg-slate-800 hover:bg-slate-700 rounded-full text-white transition-colors border border-slate-700">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fondos decorativos -->
+        <div class="absolute top-20 left-10 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl -z-10 animate-pulse"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl -z-10"></div>
+    </section>
+
+    <!-- PROYECTOS SECTION -->
+    <section id="proyectos" class="py-20 px-6 bg-slate-900/50">
+        <div class="container mx-auto max-w-6xl">
+            <!-- Título Sección -->
+            <div class="flex items-center gap-3 mb-10">
+                <div class="p-2 bg-indigo-500/10 rounded-lg text-indigo-400">
+                    <i data-lucide="server" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-100">Proyectos</h2>
+            </div>
+
+            <!-- Grid de Proyectos -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Proyecto 1: Archivo Orquesta (NUEVO) -->
+                <div class="group bg-slate-800/50 border border-slate-700 rounded-xl overflow-hidden hover:border-indigo-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/10">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-slate-100 group-hover:text-indigo-400 transition-colors">Archivo Sinfónico del Chaco</h3>
+                            <div class="flex gap-2">
+                                <a href="#" class="text-slate-400 hover:text-white transition-colors" title="Ver Detalles">
+                                    <i data-lucide="music" class="w-5 h-5"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-4 text-sm leading-relaxed">
+                            Sistema web para la digitalización de obras de la Orquesta. Permite solicitar obras mediante un sistema seguro de <strong>tokens con expiración temporal</strong> para controlar las descargas.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs font-medium text-indigo-300 bg-indigo-900/30 rounded-full border border-indigo-500/20">PHP Nativo</span>
+                            <span class="px-3 py-1 text-xs font-medium text-cyan-300 bg-cyan-900/30 rounded-full border border-cyan-500/20">MySQL</span>
+                            <span class="px-3 py-1 text-xs font-medium text-purple-300 bg-purple-900/30 rounded-full border border-purple-500/20">Teamwork</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2: Chatbot IA Gemini (NUEVO) -->
+                <div class="group bg-slate-800/50 border border-slate-700 rounded-xl overflow-hidden hover:border-indigo-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/10">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-slate-100 group-hover:text-indigo-400 transition-colors">API ChatBot IA</h3>
+                            <div class="flex gap-2">
+                                <a href="#" class="text-slate-400 hover:text-white transition-colors" title="Ver Documentación">
+                                    <i data-lucide="bot" class="w-5 h-5"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-4 text-sm leading-relaxed">
+                            API que integra <strong>Google Gemini</strong> para crear chatbots con personalidad configurable. Conecta la IA con bases de datos SQL para dar respuestas basadas en información real del negocio.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs font-medium text-indigo-300 bg-indigo-900/30 rounded-full border border-indigo-500/20">PHP Nativo</span>
+                            <span class="px-3 py-1 text-xs font-medium text-blue-300 bg-blue-900/20 rounded-full border border-blue-500/20">Gemini API</span>
+                            <span class="px-3 py-1 text-xs font-medium text-green-300 bg-green-900/20 rounded-full border border-green-500/20">NLP</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <!-- Proyecto 3: Sistema de Gestión (MODIFICADO) -->
+                <div class="group bg-slate-800/50 border border-slate-700 rounded-xl overflow-hidden hover:border-indigo-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/10 relative">
+                    <!-- Etiqueta En Desarrollo -->
+                    <div class="absolute top-0 right-0 bg-yellow-500/20 text-yellow-400 text-[10px] uppercase font-bold px-3 py-1 rounded-bl-lg border-b border-l border-yellow-500/20 flex items-center gap-1">
+                        <i data-lucide="loader-2" class="w-3 h-3 animate-spin"></i> En Desarrollo
+                    </div>
+                    
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-slate-100 group-hover:text-indigo-400 transition-colors pr-20">Plataforma E-commerce</h3>
+                            <div class="flex gap-2">
+                                <a href="#" class="text-slate-400 hover:text-white transition-colors">
+                                    <i data-lucide="github" class="w-5 h-5"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 mb-4 text-sm leading-relaxed">
+                            Plataforma integral de ventas. Backend robusto en Python para gestión de inventario y pedidos, con paneles administrativos estilizados con Tailwind.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs font-medium text-yellow-300 bg-yellow-900/20 rounded-full border border-yellow-500/20">Python (Django)</span>
+                            <span class="px-3 py-1 text-xs font-medium text-sky-300 bg-sky-900/20 rounded-full border border-sky-500/20">Tailwind</span>
+                            <span class="px-3 py-1 text-xs font-medium text-indigo-300 bg-indigo-900/20 rounded-full border border-indigo-500/20">PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="habilidades" class="py-20 px-6">
+        <div class="container mx-auto max-w-4xl">
+            <div class="flex items-center gap-3 mb-10">
+                <div class="p-2 bg-indigo-500/10 rounded-lg text-indigo-400">
+                    <i data-lucide="database" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-100">Tech Stack</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Skill: PHP -->
+                <div class="p-4 bg-slate-800/50 border border-slate-700 rounded-lg">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-medium text-slate-200 flex items-center gap-2">
+                            <i data-lucide="code" class="w-4 h-4 text-indigo-400"></i> PHP
+                        </span>
+                        <span class="text-xs text-slate-500">Intermedio</span>
+                    </div>
+                    <div class="h-2 w-full bg-slate-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-indigo-500 rounded-full skill-bar" style="width: 0%" data-width="53%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill: Python -->
+                <div class="p-4 bg-slate-800/50 border border-slate-700 rounded-lg">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-medium text-slate-200 flex items-center gap-2">
+                            <i data-lucide="terminal" class="w-4 h-4 text-yellow-400"></i> Python
+                        </span>
+                        <span class="text-xs text-slate-500">Intermedio</span>
+                    </div>
+                    <div class="h-2 w-full bg-slate-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-yellow-500 rounded-full skill-bar" style="width: 0%" data-width="55%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill: SQL -->
+                <div class="p-4 bg-slate-800/50 border border-slate-700 rounded-lg">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-medium text-slate-200 flex items-center gap-2">
+                            <i data-lucide="database" class="w-4 h-4 text-cyan-400"></i> MySQL / PostgreSQL
+                        </span>
+                        <span class="text-xs text-slate-500">Basico - Intermedio</span>
+                    </div>
+                    <div class="h-2 w-full bg-slate-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-cyan-500 rounded-full skill-bar" style="width: 0%" data-width="45%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill: Frontend Básico -->
+                <div class="p-4 bg-slate-800/50 border border-slate-700 rounded-lg">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-medium text-slate-200 flex items-center gap-2">
+                            <i data-lucide="layout" class="w-4 h-4 text-pink-400"></i> HTML / CSS / JS
+                        </span>
+                        <span class="text-xs text-slate-500">Básico - Intermedio</span>
+                    </div>
+                    <div class="h-2 w-full bg-slate-700 rounded-full overflow-hidden">
+                        <div class="h-full bg-pink-500 rounded-full skill-bar" style="width: 0%" data-width="39%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 flex flex-wrap gap-3 justify-center text-sm text-slate-400">
+                <span class="px-3 py-1 bg-slate-800 rounded border border-slate-700">Git & Github</span>
+                <span class="px-3 py-1 bg-slate-800 rounded border border-slate-700">Docker (Aprendiendo)</span>
+                <span class="px-3 py-1 bg-slate-800 rounded border border-slate-700">Tailwind</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCACION SECTION -->
+    <section id="educacion" class="py-20 px-6 bg-slate-900/50">
+        <div class="container mx-auto max-w-4xl">
+            <div class="flex items-center gap-3 mb-10">
+                <div class="p-2 bg-indigo-500/10 rounded-lg text-indigo-400">
+                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-100">Formación Académica</h2>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="flex flex-col md:flex-row gap-4 p-6 bg-slate-800/30 border-l-4 border-indigo-500 rounded-r-xl">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white">Tecnicatura en Programación</h3>
+                        <p class="text-indigo-400 font-medium">Instituto Economico Nacional.</p>
+                    </div>
+                    <div class="md:text-right">
+                        <span class="inline-block px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-slate-400 mb-2">2025 - Presente</span>
+                        <p class="text-slate-400 text-sm max-w-xs ml-auto">Foco en estructuras de datos, POO y bases de datos relacionales.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-4 p-6 bg-slate-800/30 border-l-4 border-slate-600 rounded-r-xl opacity-75">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold text-white">Programación Web</h3>
+                        <p class="text-indigo-400 font-medium">Curso Online Full Stack</p>
+                    </div>
+                    <div class="md:text-right">
+                        <span class="inline-block px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-slate-400 mb-2">2023</span>
+                        <p class="text-slate-400 text-sm max-w-xs ml-auto">Backend, base de datos y frontend.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 border-t border-slate-800 text-center text-slate-500 text-sm">
+        <p>© 2025 Laureano Miranda. Construido con HTML, Tailwind & mucha cafeína.</p>
+    </footer>
+
+    <!-- SCRIPTS LOGIC -->
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav', 'py-4');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('glass-nav', 'py-4');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        // Animación de barras de habilidad al hacer scroll
+        const observerOptions = { threshold: 0.5 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bar = entry.target.querySelector('.skill-bar');
+                    if (bar) {
+                        bar.style.width = bar.getAttribute('data-width');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.p-4').forEach((el) => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
